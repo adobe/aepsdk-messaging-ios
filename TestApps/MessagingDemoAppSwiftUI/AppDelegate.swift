@@ -18,6 +18,8 @@ import AEPEdgeIdentity
 import AEPLifecycle
 import AEPSignal
 import AEPMessaging
+import UIKit
+import UserNotifications
 
 // The class never declared UNUserNotificationCenterDelegate, so the delegate cast was nil and notification taps never reached Messaging.handleNotificationResponse. Preconcurrency lets the main actor AppDelegate conform.
 final class AppDelegate: NSObject, UIApplicationDelegate, @preconcurrency UNUserNotificationCenterDelegate {
