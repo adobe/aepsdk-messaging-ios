@@ -15,8 +15,8 @@
     {
       "parallelizable" : false,
       "target" : {
-        "containerPath" : "container:AEPMessaging.xcodeproj",
-        "identifier" : "B6F7CCA32CCA165B00C35C64",
+        "containerPath" : "container:AEPMessagingSPMTests.xcodeproj",
+        "identifier" : "1705F5CA7895CEC64637B51E",
         "name" : "IntegrationTests"
       }
     }

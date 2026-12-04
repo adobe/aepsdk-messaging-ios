@@ -22,27 +22,18 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="fullscreen - show until clicked"/>
-                                <connections>
-                                    <action selector="showFullscreen" destination="BYZ-38-t0r" eventType="touchUpInside" id="JVL-cp-eaT"/>
-                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="y54-BB-n6H">
                                 <rect key="frame" x="71" y="121" width="250" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="modal - show always"/>
-                                <connections>
-                                    <action selector="showModal" destination="BYZ-38-t0r" eventType="touchUpInside" id="7kT-65-JtO"/>
-                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="WXW-na-Zv7">
                                 <rect key="frame" x="71" y="164" width="250" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="top banner - show once"/>
-                                <connections>
-                                    <action selector="showTopBanner" destination="BYZ-38-t0r" eventType="touchUpInside" id="owQ-Oe-G0N"/>
-                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
