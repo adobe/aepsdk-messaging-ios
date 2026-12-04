@@ -54,9 +54,6 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch || 'main' }}
       
-      - name: Update cocoapods in Project 
-        run: make pod-install
-
       - name: ${{ github.event.inputs.id || 'scheduled' }}
         run: echo Run Identifier is ${{ inputs.id || 'scheduled' }}
 
