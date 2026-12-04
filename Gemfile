@@ -1,6 +1,3 @@
-source 'https://rubygems.org'
-
-gem 'cocoapods', '= 1.14.3'
-gem 'addressable', '>= 2.8.0'
-gem 'tzinfo', '>= 1.2.10'
-gem 'cocoapods-downloader', '>= 2.1.0'
+# No gems are required. This file exists only because the shared adobe/aepsdk-commons
+# ios-setup-dependencies-action runs `bundle install`, which fails without a Gemfile.
+source "https://rubygems.org"

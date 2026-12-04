@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1420"
-   version = "1.3">
+   LastUpgradeVersion = "2700"
+   version = "1.7">
    <BuildAction
       parallelizeBuildables = "YES"
       buildImplicitDependencies = "YES">
@@ -14,10 +14,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "24B071A429072E9800F4B18A"
-               BuildableName = "E2EFunctionalTestApp.app"
-               BlueprintName = "E2EFunctionalTestApp"
-               ReferencedContainer = "container:AEPMessaging.xcodeproj">
+               BlueprintIdentifier = "036021362A386FD2EF28C97D"
+               BuildableName = "MessagingDemoAppSwiftUI.app"
+               BlueprintName = "MessagingDemoAppSwiftUI"
+               ReferencedContainer = "container:AEPMessagingTestApps.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -26,14 +26,14 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
-      <Testables>
-      </Testables>
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      shouldAutocreateTestPlan = "YES">
    </TestAction>
    <LaunchAction
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      enableThreadSanitizer = "YES"
       launchStyle = "0"
       useCustomWorkingDirectory = "NO"
       ignoresPersistentStateOnLaunch = "NO"
@@ -44,10 +44,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "24B071A429072E9800F4B18A"
-            BuildableName = "E2EFunctionalTestApp.app"
-            BlueprintName = "E2EFunctionalTestApp"
-            ReferencedContainer = "container:AEPMessaging.xcodeproj">
+            BlueprintIdentifier = "036021362A386FD2EF28C97D"
+            BuildableName = "MessagingDemoAppSwiftUI.app"
+            BlueprintName = "MessagingDemoAppSwiftUI"
+            ReferencedContainer = "container:AEPMessagingTestApps.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -61,10 +61,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "24B071A429072E9800F4B18A"
-            BuildableName = "E2EFunctionalTestApp.app"
-            BlueprintName = "E2EFunctionalTestApp"
-            ReferencedContainer = "container:AEPMessaging.xcodeproj">
+            BlueprintIdentifier = "036021362A386FD2EF28C97D"
+            BuildableName = "MessagingDemoAppSwiftUI.app"
+            BlueprintName = "MessagingDemoAppSwiftUI"
+            ReferencedContainer = "container:AEPMessagingTestApps.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

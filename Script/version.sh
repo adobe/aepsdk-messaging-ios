@@ -24,35 +24,22 @@ GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 
 echo "Target version - ${BLUE}$1${NC}"
+# CocoaPods is no longer supported, so versions are checked in the source constant and in the
+# MARKETING_VERSION of every framework target in AEPMessaging.xcodeproj (release XCFrameworks).
 echo "------------------AEPMessaging-------------------"
-PODSPEC_VERSION_IN_AEPMessaging=$(pod ipc spec AEPMessaging.podspec | jq '.version' | tr -d '"')
-echo "Local podspec version - ${BLUE}${PODSPEC_VERSION_IN_AEPMessaging}${NC}"
 SOURCE_CODE_VERSION_IN_AEPMessaging=$(cat ./AEPMessaging/Sources/MessagingConstants.swift | egrep '\s*EXTENSION_VERSION\s*=\s*\"(.*)\"' | ruby -e "puts gets.scan(/\"(.*)\"/)[0] " | tr -d '"')
 echo "Source code version - ${BLUE}${SOURCE_CODE_VERSION_IN_AEPMessaging}${NC}"
-
-if [[ "$1" == "$PODSPEC_VERSION_IN_AEPMessaging" ]] && [[ "$1" == "$SOURCE_CODE_VERSION_IN_AEPMessaging" ]]; then
+if [[ "$1" == "$SOURCE_CODE_VERSION_IN_AEPMessaging" ]]; then
     echo "${GREEN}Pass!${NC}"
 else
     echo "${RED}[Error]${NC} Version do not match!"
     exit -1
 fi
 
-echo "----------------AEPMessagingLiveActivity-----------------"
-PODSPEC_VERSION_IN_AEPMessagingLiveActivity=$(pod ipc spec AEPMessagingLiveActivity.podspec | jq '.version' | tr -d '"')
-echo "Local podspec version - ${BLUE}${PODSPEC_VERSION_IN_AEPMessagingLiveActivity}${NC}"
-
-if [[ "$1" == "$PODSPEC_VERSION_IN_AEPMessagingLiveActivity" ]]; then
-    echo "${GREEN}Pass!${NC}"
-else
-    echo "${RED}[Error]${NC} Version do not match!"
-    exit -1
-fi
-
-echo "----------------AEPMessagingNotification-----------------"
-PODSPEC_VERSION_IN_AEPMessagingNotification=$(pod ipc spec AEPMessagingNotification.podspec | jq '.version' | tr -d '"')
-echo "Local podspec version - ${BLUE}${PODSPEC_VERSION_IN_AEPMessagingNotification}${NC}"
-
-if [[ "$1" == "$PODSPEC_VERSION_IN_AEPMessagingNotification" ]]; then
+echo "------------AEPMessaging.xcodeproj MARKETING_VERSION------------"
+PROJECT_VERSIONS=$(egrep '^\s*MARKETING_VERSION = ' ./AEPMessaging.xcodeproj/project.pbxproj | sed -E 's/.*= (.*);/\1/' | sort -u)
+echo "Project versions - ${BLUE}${PROJECT_VERSIONS}${NC}"
+if [[ "$1" == "$PROJECT_VERSIONS" ]]; then
     echo "${GREEN}Pass!${NC}"
 else
     echo "${RED}[Error]${NC} Version do not match!"

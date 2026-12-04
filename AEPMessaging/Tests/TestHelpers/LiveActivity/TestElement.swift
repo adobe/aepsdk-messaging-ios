@@ -10,6 +10,7 @@
  governing permissions and limitations under the License.
  */
 
+import Foundation
 @testable import AEPMessaging
 
 struct TestElement: Codable, Equatable, LiveActivity.Expirable {

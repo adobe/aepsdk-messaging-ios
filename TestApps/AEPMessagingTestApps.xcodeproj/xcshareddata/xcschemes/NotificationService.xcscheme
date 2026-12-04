@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1600"
+   LastUpgradeVersion = "2700"
    wasCreatedForAppExtension = "YES"
    version = "2.0">
    <BuildAction
@@ -16,10 +16,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B61BD8A72DA4656A007FE12E"
-               BuildableName = "WidgetMessagingDemoAppSwiftUI.appex"
-               BlueprintName = "WidgetMessagingDemoAppSwiftUI"
-               ReferencedContainer = "container:AEPMessaging.xcodeproj">
+               BlueprintIdentifier = "CE8796ED52BF069F03EECD3B"
+               BuildableName = "NotificationService.appex"
+               BlueprintName = "NotificationService"
+               ReferencedContainer = "container:AEPMessagingTestApps.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -30,10 +30,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "091881E32A16BAE200615481"
-               BuildableName = "MessagingDemoAppSwiftUI.app"
-               BlueprintName = "MessagingDemoAppSwiftUI"
-               ReferencedContainer = "container:AEPMessaging.xcodeproj">
+               BlueprintIdentifier = "935EADA9FD4370A923CC59E8"
+               BuildableName = "MessagingDemoApp.app"
+               BlueprintName = "MessagingDemoApp"
+               ReferencedContainer = "container:AEPMessagingTestApps.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -61,10 +61,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "091881E32A16BAE200615481"
-            BuildableName = "MessagingDemoAppSwiftUI.app"
-            BlueprintName = "MessagingDemoAppSwiftUI"
-            ReferencedContainer = "container:AEPMessaging.xcodeproj">
+            BlueprintIdentifier = "935EADA9FD4370A923CC59E8"
+            BuildableName = "MessagingDemoApp.app"
+            BlueprintName = "MessagingDemoApp"
+            ReferencedContainer = "container:AEPMessagingTestApps.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -80,10 +80,10 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "091881E32A16BAE200615481"
-            BuildableName = "MessagingDemoAppSwiftUI.app"
-            BlueprintName = "MessagingDemoAppSwiftUI"
-            ReferencedContainer = "container:AEPMessaging.xcodeproj">
+            BlueprintIdentifier = "935EADA9FD4370A923CC59E8"
+            BuildableName = "MessagingDemoApp.app"
+            BlueprintName = "MessagingDemoApp"
+            ReferencedContainer = "container:AEPMessagingTestApps.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

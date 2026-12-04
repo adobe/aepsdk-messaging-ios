@@ -11,41 +11,13 @@
  */
 
 import UIKit
-import AEPCore
-import AEPEdgeConsent
-import AEPEdgeIdentity
-import AEPMessaging
-import AEPEdge
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
-    
-    /// Set this value to false if using the functional test app to run automated functional tests
-    /// Set this value to true if running the functional test app as a stand-alone app
-    let RUNNING_AS_APP = false
-    
+    // Test host for the UnitTests and FunctionalTests bundles. It links no SDK packages so the
+    // bundles' own statically linked copies are the only ones loaded in the test process.
     func application(_: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        
-        MobileCore.setLogLevel(.trace)
-        // DC Tag > AJO - IAM end-to-end Functional Tests on "AEM Assets Departmental - Campaign" (Prod - VA7)
-        // App Surface > AJO - IAM Functional Tests
-        // com.adobe.ajo.e2eTestApp
-        // 3149c49c3910/04253786b724/launch-0cb6f35aacd0-development
-        
-        if RUNNING_AS_APP {
-            
-            MobileCore.configureWith(appId: "3149c49c3910/04253786b724/launch-0cb6f35aacd0-development")            
-            let extensions = [
-                Consent.self,
-                Identity.self,
-                Messaging.self,
-                Edge.self
-            ]
-            
-            MobileCore.registerExtensions(extensions)
-        }
-        
-        return true
+        true
     }
 
     // MARK: UISceneSession Lifecycle

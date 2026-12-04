@@ -1,6 +1,5 @@
 # Adobe Experience Platform - Messaging extension for iOS
 
-[![Cocoapods](https://img.shields.io/github/v/release/adobe/aepsdk-messaging-ios?label=CocoaPods&logo=apple&logoColor=white&color=orange&sort=semver)](https://cocoapods.org/pods/AEPMessaging)
 [![SPM](https://img.shields.io/github/v/release/adobe/aepsdk-messaging-ios?label=SPM&logo=apple&logoColor=white&color=orange&sort=semver)](https://github.com/adobe/aepsdk-messaging-ios/releases)
 [![CircleCI](https://img.shields.io/circleci/project/github/adobe/aepsdk-messaging-ios/main.svg?logo=circleci&label=Build)](https://circleci.com/gh/adobe/workflows/aepsdk-messaging-ios)
 <!-- [![Code Coverage](https://img.shields.io/codecov/c/github/adobe/aepsdk-messaging-ios/main.svg?logo=codecov&label=Coverage)](https://codecov.io/gh/adobe/aepsdk-messaging-ios/branch/main) -->
@@ -48,32 +47,38 @@ We look forward to working with you!
 
 #### Development
 
-The first time you clone or download the project, you should run the following from the root directory to setup the environment:
+The SDK is distributed with Swift Package Manager only; CocoaPods is no longer supported. The repository holds three Xcode projects:
+
+| Project | Purpose |
+| --- | --- |
+| `TestApps/AEPMessagingSPMTests/AEPMessagingSPMTests.xcodeproj` | Unit, functional, integration and E2E test bundles. AEPMessaging is the local package; AEPCore, AEPEdge, AEPEdgeIdentity, AEPEdgeConsent and [AEPTestUtils](https://github.com/adobe/aepsdk-testutils-ios) are resolved by URL. |
+| `TestApps/AEPMessagingTestApps.xcodeproj` | All sample apps (MessagingDemoApp, MessagingDemoAppObjC, MessagingDemoAppSwiftUI and their extensions). |
+| `AEPMessaging.xcodeproj` | Framework targets only, used to build the release XCFrameworks against the released core XCFrameworks downloaded by `make setup-deps`. |
+
+To try changes together with a local checkout of another AEP SDK, drag that folder into the open project in Xcode (local package override) and do not commit it.
+
+##### Open the projects
 
 ~~~
-make pod-install
-~~~
-
-Subsequently, you can make sure your environment is updated by running the following:
-
-~~~
-make pod-update
-~~~
-
-##### Open the Xcode workspace
-Open the workspace in Xcode by running the following command from the root directory of the repository:
-
-~~~
-make open
+make open-tests   # test project
+make open-app     # sample apps
+make open         # framework project (downloads the core XCFrameworks first)
 ~~~
 
 ##### Command line integration
 
-You can run all the test suites from command line:
+~~~
+make test                  # unit, functional and integration tests (iOS)
+make check-test-setup      # Package.swift purity, test membership and framework project drift
+make archive               # release XCFrameworks
+make test-SPM-integration  # SPM consumer build
+make build-sample-apps
+make build-swift6 test-swift6-consumer
+~~~
 
-~~~
-make test
-~~~
+##### Kept until aepsdk-commons is fixed
+- `Gemfile` (stub): the shared `ios-setup-dependencies-action` runs `bundle install`.
+- `make ci-pod-install` and `make test-podspec` (no-op): still called by the shared aepsdk-commons workflows.
 
 ## Licensing
 This project is licensed under the Apache V2 License. See [LICENSE](./LICENSE) for more information.

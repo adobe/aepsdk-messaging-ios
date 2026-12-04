@@ -12,16 +12,6 @@ The `AEPMessagingNotification` package is a lightweight extension-safe library w
 
 Add `AEPMessagingNotification` as a dependency in your `Package.swift` or via Xcode's **File > Add Packages** menu.
 
-**CocoaPods**
-
-Add the pod to your Notification Service Extension target in your `Podfile`:
-
-```ruby
-target 'NotificationService' do
-  pod 'AEPMessagingNotification'
-end
-```
-
 ## MessagingNotificationHelper
 
 `MessagingNotificationHelper` (Objective-C: `AEPMessagingNotificationHelper`) handles downloading the media from the `adb_media` key in the push payload and attaching it to the notification content.
