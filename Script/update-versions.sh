@@ -29,11 +29,11 @@ getRepo() {
 help()
 {
    echo ""
-   echo "Usage: $0 -n EXTENSION_NAME -v NEW_VERSION -d \"PODSPEC_DEPENDENCY_1, PODSPEC_DEPENDENCY_2\""
+   echo "Usage: $0 -n EXTENSION_NAME -v NEW_VERSION -d \"DEPENDENCY_1, DEPENDENCY_2\""
    echo ""
    echo -e "    -n\t- Name of the extension getting a version update. \n\t  Example: Edge, Analytics\n"
    echo -e "    -v\t- New version to use for the extension. \n\t  Example: 4.0.2\n"
-   echo -e "    -d (optional)\t- Dependency(ies) that require updating in the extension's podspec and Package.swift file. \n\t  Example: -d \"AEPCore 4.0.2\" (update the dependency on AEPCore to version 4.0.2 or newer)\n"
+   echo -e "    -d (optional)\t- Dependency(ies) that require updating in the Package.swift file. \n\t  Example: -d \"AEPCore 4.0.2\" (update the dependency on AEPCore to version 4.0.2 or newer)\n"
    exit 1 # Exit script after printing help
 }
 
@@ -55,7 +55,6 @@ then
    help
 fi
 
-PODSPEC_FILE=$ROOT_DIR"/AEP"$NAME.podspec
 SPM_FILE=$ROOT_DIR/Package.swift
 
 # Begin script in case all parameters are correct
@@ -64,11 +63,7 @@ echo "$LINE"
 echo "Changing version of AEP$NAME to $NEW_VERSION with the following minimum version dependencies: $DEPENDENCIES"
 echo "$LINE"
 
-# Replace extension version in podspec
-echo "Changing value of 's.version' to '$NEW_VERSION' in '$PODSPEC_FILE'"
-sed -i '' -E "/^ *s.version/{s/$VERSION_REGEX/$NEW_VERSION/;}" $PODSPEC_FILE
-
-# Replace dependencies in podspec and Package.swift
+# Replace dependencies in Package.swift
 if [ "$DEPENDENCIES" != "none" ]; then
     IFS="," 
     dependenciesArray=($(echo "$DEPENDENCIES"))
@@ -80,9 +75,6 @@ if [ "$DEPENDENCIES" != "none" ]; then
         dependencyVersion=${dependencyArray[1]}
 
         if [ "$dependencyVersion" != "" ]; then
-            echo "Changing value of 's.dependency' for '$dependencyName' to '>= $dependencyVersion' in '$PODSPEC_FILE'"
-            sed -i '' -E "/^ *s.dependency +'$dependencyName'/{s/$VERSION_REGEX/$dependencyVersion/;}" $PODSPEC_FILE
-
             spmRepoUrl=$(getRepo $dependencyName)
             if [ "$spmRepoUrl" != "" ]; then
                 echo "Changing value of '.upToNextMajor(from:)' for '$spmRepoUrl' to '$dependencyVersion' in '$SPM_FILE'"

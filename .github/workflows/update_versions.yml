@@ -17,19 +17,19 @@ on:
         required: true
       
       core-dependency:
-        description: 'If a version is provided, update AEPCore & AEPServices dependency in podspec and Package.swift'
+        description: 'If a version is provided, update AEPCore & AEPServices dependency in Package.swift'
         required: false
       
       edge-dependency:
-        description: 'If a version is provided, update AEPEdge dependency in podspec and Package.swift'
+        description: 'If a version is provided, update AEPEdge dependency in Package.swift'
         required: false
 
       edge-identity-dependency:
-        description: 'If a version is provided, update AEPEdgeIdentity dependency in podspec and Package.swift'
+        description: 'If a version is provided, update AEPEdgeIdentity dependency in Package.swift'
         required: false
       
       live-activity-dependency:
-        description: 'If a version is provided, update AEPMessagingLiveActivity dependency in podspec and Package.swift'
+        description: 'If a version is provided, update AEPMessagingLiveActivity dependency in Package.swift'
         required: false
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
