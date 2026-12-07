@@ -1,0 +1,12 @@
+{
+  "Simulator Target Bundle": "com.adobe.poc.pushdemo",
+  "aps": {
+    "alert": {
+      "body": "\u200b"
+    },
+    "mutable-content": 1,
+    "category": "poc.imageonly"
+  },
+  "adb_media": "https://slimages.macysassets.com/is/image/MCY/products/9/optimized/27433493_fpx.tif?wid=1200&fmt=jpeg&qlt=100",
+  "adb_template_properties": "{\"adb_image_scale_type\": \"fit_center\"}"
+}

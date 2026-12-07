@@ -1,0 +1,97 @@
+name: PushPocDemo
+options:
+  bundleIdPrefix: com.adobe.poc
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+targets:
+  PushPocDemo:
+    type: application
+    platform: iOS
+    sources:
+      - PushPocDemo
+      - Shared
+    dependencies:
+      - target: PushPocContentExtension
+      - target: PushPocNotificationService
+    info:
+      path: PushPocDemo/Info.plist
+      properties:
+        CFBundleDisplayName: Push POC Demo
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adobe.poc.pushdemo
+  PushPocContentExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - PushPocContentExtension
+      - Shared
+    dependencies:
+      - sdk: UserNotifications.framework
+      - sdk: UserNotificationsUI.framework
+    info:
+      path: PushPocContentExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Push POC Content
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.content-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationViewController
+          NSExtensionAttributes:
+            UNNotificationExtensionCategory:
+              - poc.timer
+              - poc.imageonly
+            UNNotificationExtensionInitialContentSizeRatio: 0.6
+            UNNotificationExtensionDefaultContentHidden: true
+            UNNotificationExtensionUserInteractionEnabled: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adobe.poc.pushdemo.content
+  PushPocNotificationService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - PushPocNotificationService
+      - Shared
+      - path: ../../AEPMessagingNotification/Sources
+        includes:
+          - "*.swift"
+    dependencies:
+      - sdk: UserNotifications.framework
+    info:
+      path: PushPocNotificationService/Info.plist
+      properties:
+        CFBundleDisplayName: Push POC Service
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationService
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adobe.poc.pushdemo.service
+  PushPocDemoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - PushPocDemoUITests
+    dependencies:
+      - target: PushPocDemo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.adobe.poc.pushdemo.uitests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  PushPocDemo:
+    build:
+      targets:
+        PushPocDemo: all
+    test:
+      targets:
+        - PushPocDemoUITests
