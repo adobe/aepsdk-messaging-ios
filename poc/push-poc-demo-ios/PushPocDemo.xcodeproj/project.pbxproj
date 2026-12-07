@@ -1,0 +1,688 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0E2D475CFAD163E6B6EB67B7 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91071792AA8FF0CFB1633F8 /* Shared.swift */; };
+		288B88FA254FC07FD6E8B733 /* UserNotificationsUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 17C3F4967544F10FCF3DFB0D /* UserNotificationsUI.framework */; };
+		30689059B35605BFA48456A7 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90D1168EDC5641F487D97400 /* UserNotifications.framework */; };
+		327327D97515849583A225EA /* PushPocDemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A29452C2CDD2E67B527AA30 /* PushPocDemoUITests.swift */; };
+		480A9195E57AC7B2DDBF20D5 /* PushPocContentExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9B612DF0784BCBA616A9BB0F /* PushPocContentExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		606E211ABCC0CA3DDAA8B63E /* NotificationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FD8AAAF2188BB2277DD6081 /* NotificationViewController.swift */; };
+		75F7594C21CC1A78A5085BDC /* PushPocNotificationService.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D1CC0259D7E2861BBD33663A /* PushPocNotificationService.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		7AE85AB1E94CFEF9FB2D7CDF /* PocNotifications.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD5F0E59616A0FA075B3DD6D /* PocNotifications.swift */; };
+		8D21E74DE02D41EB3B6F2A18 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0184BFB24290A79D0296ED63 /* NotificationService.swift */; };
+		986339F2F74891E01C3AF63A /* MessagingLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 478F46EDC3598328D5F496A7 /* MessagingLog.swift */; };
+		9DFF8FD4F72C72692BC35535 /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91071792AA8FF0CFB1633F8 /* Shared.swift */; };
+		B21D02835B9B222C8F728DDC /* MessagingNotificationHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD807F862DBBC70D8C0E9181 /* MessagingNotificationHelper.swift */; };
+		B72F83259E688D25BFA18692 /* UserNotifications.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 90D1168EDC5641F487D97400 /* UserNotifications.framework */; };
+		BA31B226F708DB5FE04B099B /* PushPocApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 427048A8688D5DB6F57473C3 /* PushPocApp.swift */; };
+		EDB36341045B618037FE738D /* Shared.swift in Sources */ = {isa = PBXBuildFile; fileRef = C91071792AA8FF0CFB1633F8 /* Shared.swift */; };
+		FA246151F98CB6400BC2BDE4 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57996BBFD957029FAAB27587 /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		66DAE8C50F7E6EB045AF675A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1F5687A2E16D01BB37F6F08F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = FCFF0D12B2759893D938A04C;
+			remoteInfo = PushPocNotificationService;
+		};
+		6F7754AD369383B8FCE2DB22 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1F5687A2E16D01BB37F6F08F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B5141C0C028D14BC06A3F680;
+			remoteInfo = PushPocDemo;
+		};
+		B9818A07A1ECE0AF76152625 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1F5687A2E16D01BB37F6F08F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 06209D88D6F21950433E379B;
+			remoteInfo = PushPocContentExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		FE9135DEB5B9E2DBE6CDF2EE /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				480A9195E57AC7B2DDBF20D5 /* PushPocContentExtension.appex in Embed Foundation Extensions */,
+				75F7594C21CC1A78A5085BDC /* PushPocNotificationService.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0184BFB24290A79D0296ED63 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
+		17C3F4967544F10FCF3DFB0D /* UserNotificationsUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotificationsUI.framework; path = System/Library/Frameworks/UserNotificationsUI.framework; sourceTree = SDKROOT; };
+		427048A8688D5DB6F57473C3 /* PushPocApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushPocApp.swift; sourceTree = "<group>"; };
+		478F46EDC3598328D5F496A7 /* MessagingLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagingLog.swift; sourceTree = "<group>"; };
+		56D2D049B1D308EEDCE78A2F /* PushPocDemoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PushPocDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		57996BBFD957029FAAB27587 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5FD8AAAF2188BB2277DD6081 /* NotificationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationViewController.swift; sourceTree = "<group>"; };
+		8A29452C2CDD2E67B527AA30 /* PushPocDemoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PushPocDemoUITests.swift; sourceTree = "<group>"; };
+		90D1168EDC5641F487D97400 /* UserNotifications.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UserNotifications.framework; path = System/Library/Frameworks/UserNotifications.framework; sourceTree = SDKROOT; };
+		9A04C57B34AA994874F8B303 /* PushPocDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PushPocDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9B612DF0784BCBA616A9BB0F /* PushPocContentExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PushPocContentExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA45E09A9B7EAAA5E480597B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		BD5F0E59616A0FA075B3DD6D /* PocNotifications.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocNotifications.swift; sourceTree = "<group>"; };
+		BD807F862DBBC70D8C0E9181 /* MessagingNotificationHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagingNotificationHelper.swift; sourceTree = "<group>"; };
+		C91071792AA8FF0CFB1633F8 /* Shared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Shared.swift; sourceTree = "<group>"; };
+		D1CC0259D7E2861BBD33663A /* PushPocNotificationService.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = PushPocNotificationService.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D417855C929F816FDF3A3EC3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		F7DFDF84FDC8C158E486A78E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1A53633356888E5092C0F178 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B72F83259E688D25BFA18692 /* UserNotifications.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		780E62FD7439C7AD588ED84B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				30689059B35605BFA48456A7 /* UserNotifications.framework in Frameworks */,
+				288B88FA254FC07FD6E8B733 /* UserNotificationsUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		08342C12B10165803129C1C1 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				90D1168EDC5641F487D97400 /* UserNotifications.framework */,
+				17C3F4967544F10FCF3DFB0D /* UserNotificationsUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		0E473844225466E59DF302C2 /* PushPocNotificationService */ = {
+			isa = PBXGroup;
+			children = (
+				D417855C929F816FDF3A3EC3 /* Info.plist */,
+				0184BFB24290A79D0296ED63 /* NotificationService.swift */,
+			);
+			path = PushPocNotificationService;
+			sourceTree = "<group>";
+		};
+		18C1619EF041D92451961A1E /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				478F46EDC3598328D5F496A7 /* MessagingLog.swift */,
+				BD807F862DBBC70D8C0E9181 /* MessagingNotificationHelper.swift */,
+			);
+			name = Sources;
+			path = ../../AEPMessagingNotification/Sources;
+			sourceTree = "<group>";
+		};
+		1BEDDDAA899106A3EFC43BD9 /* PushPocContentExtension */ = {
+			isa = PBXGroup;
+			children = (
+				F7DFDF84FDC8C158E486A78E /* Info.plist */,
+				5FD8AAAF2188BB2277DD6081 /* NotificationViewController.swift */,
+			);
+			path = PushPocContentExtension;
+			sourceTree = "<group>";
+		};
+		30DD265557017025C1CE7E90 /* PushPocDemo */ = {
+			isa = PBXGroup;
+			children = (
+				57996BBFD957029FAAB27587 /* ContentView.swift */,
+				BA45E09A9B7EAAA5E480597B /* Info.plist */,
+				BD5F0E59616A0FA075B3DD6D /* PocNotifications.swift */,
+				427048A8688D5DB6F57473C3 /* PushPocApp.swift */,
+			);
+			path = PushPocDemo;
+			sourceTree = "<group>";
+		};
+		349551D4F2A20F655295DD6F = {
+			isa = PBXGroup;
+			children = (
+				1BEDDDAA899106A3EFC43BD9 /* PushPocContentExtension */,
+				30DD265557017025C1CE7E90 /* PushPocDemo */,
+				54CE17342D2BCAE0A83C61F8 /* PushPocDemoUITests */,
+				0E473844225466E59DF302C2 /* PushPocNotificationService */,
+				B8A34261F09FFC256A3AF9A0 /* Shared */,
+				18C1619EF041D92451961A1E /* Sources */,
+				08342C12B10165803129C1C1 /* Frameworks */,
+				A5BA856315D59A95BAAA9586 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		54CE17342D2BCAE0A83C61F8 /* PushPocDemoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				8A29452C2CDD2E67B527AA30 /* PushPocDemoUITests.swift */,
+			);
+			path = PushPocDemoUITests;
+			sourceTree = "<group>";
+		};
+		A5BA856315D59A95BAAA9586 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9B612DF0784BCBA616A9BB0F /* PushPocContentExtension.appex */,
+				9A04C57B34AA994874F8B303 /* PushPocDemo.app */,
+				56D2D049B1D308EEDCE78A2F /* PushPocDemoUITests.xctest */,
+				D1CC0259D7E2861BBD33663A /* PushPocNotificationService.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B8A34261F09FFC256A3AF9A0 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				C91071792AA8FF0CFB1633F8 /* Shared.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		06209D88D6F21950433E379B /* PushPocContentExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1C7B70493838C50C60913B83 /* Build configuration list for PBXNativeTarget "PushPocContentExtension" */;
+			buildPhases = (
+				B4E04B1102A4D7A1B118ED14 /* Sources */,
+				780E62FD7439C7AD588ED84B /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PushPocContentExtension;
+			packageProductDependencies = (
+			);
+			productName = PushPocContentExtension;
+			productReference = 9B612DF0784BCBA616A9BB0F /* PushPocContentExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		3FBA82BBFF5B9A8DDB0EE7CE /* PushPocDemoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 39E03D760278EDF6E1DE6984 /* Build configuration list for PBXNativeTarget "PushPocDemoUITests" */;
+			buildPhases = (
+				AB5525F95047BD7C2AAC07FA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9D912111CF08ACCA8924F766 /* PBXTargetDependency */,
+			);
+			name = PushPocDemoUITests;
+			packageProductDependencies = (
+			);
+			productName = PushPocDemoUITests;
+			productReference = 56D2D049B1D308EEDCE78A2F /* PushPocDemoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		B5141C0C028D14BC06A3F680 /* PushPocDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E9FABBF44BDBB930044CF862 /* Build configuration list for PBXNativeTarget "PushPocDemo" */;
+			buildPhases = (
+				D838AB4999F161930A7971E3 /* Sources */,
+				FE9135DEB5B9E2DBE6CDF2EE /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EC9E82C4FB623F293D78C080 /* PBXTargetDependency */,
+				BD946BEAE2D8F5F1EA98B294 /* PBXTargetDependency */,
+			);
+			name = PushPocDemo;
+			packageProductDependencies = (
+			);
+			productName = PushPocDemo;
+			productReference = 9A04C57B34AA994874F8B303 /* PushPocDemo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		FCFF0D12B2759893D938A04C /* PushPocNotificationService */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C1776ACFEB906C3DFC00AFD6 /* Build configuration list for PBXNativeTarget "PushPocNotificationService" */;
+			buildPhases = (
+				B83D764493706A9844289731 /* Sources */,
+				1A53633356888E5092C0F178 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PushPocNotificationService;
+			packageProductDependencies = (
+			);
+			productName = PushPocNotificationService;
+			productReference = D1CC0259D7E2861BBD33663A /* PushPocNotificationService.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1F5687A2E16D01BB37F6F08F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					06209D88D6F21950433E379B = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					3FBA82BBFF5B9A8DDB0EE7CE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+						TestTargetID = B5141C0C028D14BC06A3F680;
+					};
+					B5141C0C028D14BC06A3F680 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+					FCFF0D12B2759893D938A04C = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = A0E71C741023ADA67A08A73A /* Build configuration list for PBXProject "PushPocDemo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 349551D4F2A20F655295DD6F;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A5BA856315D59A95BAAA9586 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B5141C0C028D14BC06A3F680 /* PushPocDemo */,
+				06209D88D6F21950433E379B /* PushPocContentExtension */,
+				FCFF0D12B2759893D938A04C /* PushPocNotificationService */,
+				3FBA82BBFF5B9A8DDB0EE7CE /* PushPocDemoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AB5525F95047BD7C2AAC07FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				327327D97515849583A225EA /* PushPocDemoUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B4E04B1102A4D7A1B118ED14 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				606E211ABCC0CA3DDAA8B63E /* NotificationViewController.swift in Sources */,
+				0E2D475CFAD163E6B6EB67B7 /* Shared.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B83D764493706A9844289731 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				986339F2F74891E01C3AF63A /* MessagingLog.swift in Sources */,
+				B21D02835B9B222C8F728DDC /* MessagingNotificationHelper.swift in Sources */,
+				8D21E74DE02D41EB3B6F2A18 /* NotificationService.swift in Sources */,
+				EDB36341045B618037FE738D /* Shared.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D838AB4999F161930A7971E3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA246151F98CB6400BC2BDE4 /* ContentView.swift in Sources */,
+				7AE85AB1E94CFEF9FB2D7CDF /* PocNotifications.swift in Sources */,
+				BA31B226F708DB5FE04B099B /* PushPocApp.swift in Sources */,
+				9DFF8FD4F72C72692BC35535 /* Shared.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9D912111CF08ACCA8924F766 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B5141C0C028D14BC06A3F680 /* PushPocDemo */;
+			targetProxy = 6F7754AD369383B8FCE2DB22 /* PBXContainerItemProxy */;
+		};
+		BD946BEAE2D8F5F1EA98B294 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = FCFF0D12B2759893D938A04C /* PushPocNotificationService */;
+			targetProxy = 66DAE8C50F7E6EB045AF675A /* PBXContainerItemProxy */;
+		};
+		EC9E82C4FB623F293D78C080 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 06209D88D6F21950433E379B /* PushPocContentExtension */;
+			targetProxy = B9818A07A1ECE0AF76152625 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		387556EE6210124A41A44F55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = PushPocNotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.poc.pushdemo.service;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5E5A753694DA299F34F2D886 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = PushPocDemo/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.poc.pushdemo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		6C390550A1472CE5FFD7F0CE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.poc.pushdemo.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PushPocDemo;
+			};
+			name = Debug;
+		};
+		76C716B101B6E668ABAAC174 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = PushPocContentExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.poc.pushdemo.content;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9C3151AB653E2A6E1939C4C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = PushPocNotificationService/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.poc.pushdemo.service;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A62B883DBBB495CF3F62274B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		AAA6EB4AE05C79D85CADD537 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = PushPocContentExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.poc.pushdemo.content;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B5E1AD2303C6059EB403CC46 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.poc.pushdemo.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PushPocDemo;
+			};
+			name = Release;
+		};
+		C339BED4F2B14ECFE47A0FE4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EE95025CCD13CAC0F8E704D9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = PushPocDemo/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.poc.pushdemo;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1C7B70493838C50C60913B83 /* Build configuration list for PBXNativeTarget "PushPocContentExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAA6EB4AE05C79D85CADD537 /* Debug */,
+				76C716B101B6E668ABAAC174 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		39E03D760278EDF6E1DE6984 /* Build configuration list for PBXNativeTarget "PushPocDemoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C390550A1472CE5FFD7F0CE /* Debug */,
+				B5E1AD2303C6059EB403CC46 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A0E71C741023ADA67A08A73A /* Build configuration list for PBXProject "PushPocDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C339BED4F2B14ECFE47A0FE4 /* Debug */,
+				A62B883DBBB495CF3F62274B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C1776ACFEB906C3DFC00AFD6 /* Build configuration list for PBXNativeTarget "PushPocNotificationService" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				387556EE6210124A41A44F55 /* Debug */,
+				9C3151AB653E2A6E1939C4C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E9FABBF44BDBB930044CF862 /* Build configuration list for PBXNativeTarget "PushPocDemo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EE95025CCD13CAC0F8E704D9 /* Debug */,
+				5E5A753694DA299F34F2D886 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 1F5687A2E16D01BB37F6F08F /* Project object */;
+}

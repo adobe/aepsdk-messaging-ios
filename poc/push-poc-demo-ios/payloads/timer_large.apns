@@ -1,0 +1,13 @@
+{
+  "Simulator Target Bundle": "com.adobe.poc.pushdemo",
+  "aps": {
+    "alert": {
+      "title": "AJO Basic - Large Timer",
+      "body": "Flash sale ends soon, tap to view the offer."
+    },
+    "mutable-content": 1,
+    "category": "poc.timer"
+  },
+  "adb_media": "https://slimages.macysassets.com/is/image/MCY/products/9/optimized/27433493_fpx.tif?wid=1200&fmt=jpeg&qlt=100",
+  "adb_template_properties": "{\"adb_image_scale_type\": \"center_crop\", \"adb_timer\": {\"duration\": 45, \"color\": \"#D32F2F\", \"expired_title\": \"Offer ended\", \"expired_body\": \"This offer has expired\", \"size\": 24}}"
+}
