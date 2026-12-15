@@ -12,51 +12,26 @@
 
 set -e
 
-if which jq >/dev/null; then
-    echo "jq is installed"
-else
-    echo "error: jq not installed.(brew install jq)"
-fi
-
 NC='\033[0m'
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 
+# CocoaPods was removed, so the versions live in the source constants and the framework project.
 echo "Target version - ${BLUE}$1${NC}"
 echo "------------------AEPMessaging-------------------"
-PODSPEC_VERSION_IN_AEPMessaging=$(pod ipc spec AEPMessaging.podspec | jq '.version' | tr -d '"')
-echo "Local podspec version - ${BLUE}${PODSPEC_VERSION_IN_AEPMessaging}${NC}"
-SOURCE_CODE_VERSION_IN_AEPMessaging=$(cat ./AEPMessaging/Sources/MessagingConstants.swift | egrep '\s*EXTENSION_VERSION\s*=\s*\"(.*)\"' | ruby -e "puts gets.scan(/\"(.*)\"/)[0] " | tr -d '"')
-echo "Source code version - ${BLUE}${SOURCE_CODE_VERSION_IN_AEPMessaging}${NC}"
-
-if [[ "$1" == "$PODSPEC_VERSION_IN_AEPMessaging" ]] && [[ "$1" == "$SOURCE_CODE_VERSION_IN_AEPMessaging" ]]; then
-    echo "${GREEN}Pass!${NC}"
-else
+SOURCE_CODE_VERSION=$(grep -E '^\s*static let EXTENSION_VERSION' ./AEPMessaging/Sources/MessagingConstants.swift | sed -E 's/.*"(.*)".*/\1/')
+echo "Source code version - ${BLUE}${SOURCE_CODE_VERSION}${NC}"
+if [[ "$1" != "$SOURCE_CODE_VERSION" ]]; then
     echo "${RED}[Error]${NC} Version do not match!"
-    exit -1
+    exit 1
 fi
 
-echo "----------------AEPMessagingLiveActivity-----------------"
-PODSPEC_VERSION_IN_AEPMessagingLiveActivity=$(pod ipc spec AEPMessagingLiveActivity.podspec | jq '.version' | tr -d '"')
-echo "Local podspec version - ${BLUE}${PODSPEC_VERSION_IN_AEPMessagingLiveActivity}${NC}"
-
-if [[ "$1" == "$PODSPEC_VERSION_IN_AEPMessagingLiveActivity" ]]; then
-    echo "${GREEN}Pass!${NC}"
-else
+echo "----AEPMessaging, AEPMessagingLiveActivity, AEPMessagingNotification (framework project)----"
+PROJECT_VERSIONS=$(grep -oE 'MARKETING_VERSION = [^;]+' ./AEPMessaging.xcodeproj/project.pbxproj | sed -E 's/MARKETING_VERSION = //' | sort -u)
+echo "Framework project versions - ${BLUE}${PROJECT_VERSIONS}${NC}"
+if [[ "$PROJECT_VERSIONS" != "$1" ]]; then
     echo "${RED}[Error]${NC} Version do not match!"
-    exit -1
+    exit 1
 fi
-
-echo "----------------AEPMessagingNotification-----------------"
-PODSPEC_VERSION_IN_AEPMessagingNotification=$(pod ipc spec AEPMessagingNotification.podspec | jq '.version' | tr -d '"')
-echo "Local podspec version - ${BLUE}${PODSPEC_VERSION_IN_AEPMessagingNotification}${NC}"
-
-if [[ "$1" == "$PODSPEC_VERSION_IN_AEPMessagingNotification" ]]; then
-    echo "${GREEN}Pass!${NC}"
-else
-    echo "${RED}[Error]${NC} Version do not match!"
-    exit -1
-fi
-
-exit 0
+echo "${GREEN}Pass!${NC}"
