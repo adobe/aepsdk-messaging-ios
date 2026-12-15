@@ -13,6 +13,7 @@
 import Foundation
 import XCTest
 
+import AEPCore
 @testable import AEPMessaging
 import AEPServices
 

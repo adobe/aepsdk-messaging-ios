@@ -10,6 +10,7 @@
  governing permissions and limitations under the License.
  */
 
+import AEPCore
 @testable import AEPMessaging
 import Foundation
 import XCTest
