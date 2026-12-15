@@ -100,3 +100,10 @@ Pods/
 # Claude Code
 CLAUDE.md
 
+
+# Swift Package Manager: a library must not pin its consumers
+/Package.resolved
+.swiftpm/
+
+# Released XCFrameworks downloaded by `make setup-deps` for the framework project
+.deps/
