@@ -1,27 +1,6 @@
 #  Getting started with AEPMessaging SDK
 
-### [CocoaPods](https://guides.cocoapods.org/using/using-cocoapods.html)
-
-```ruby
-# Podfile
-use_frameworks!
-
-# for app development, include all the following pods
-target 'YOUR_TARGET_NAME' do
-      pod 'AEPMessaging'
-      pod 'AEPEdge'
-      pod 'AEPEdgeIdentity'
-      pod 'AEPCore'
-      pod 'AEPServices'
-      pod 'AEPRulesEngine'
-end
-```
-
-Replace `YOUR_TARGET_NAME` and then, in the `Podfile` directory, type:
-
-```ruby
-$ pod install
-```
+AEPMessaging is distributed with Swift Package Manager.
 
 ### [Swift Package Manager](https://github.com/apple/swift-package-manager)
 

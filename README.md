@@ -1,6 +1,5 @@
 # Adobe Experience Platform - Messaging extension for iOS
 
-[![Cocoapods](https://img.shields.io/github/v/release/adobe/aepsdk-messaging-ios?label=CocoaPods&logo=apple&logoColor=white&color=orange&sort=semver)](https://cocoapods.org/pods/AEPMessaging)
 [![SPM](https://img.shields.io/github/v/release/adobe/aepsdk-messaging-ios?label=SPM&logo=apple&logoColor=white&color=orange&sort=semver)](https://github.com/adobe/aepsdk-messaging-ios/releases)
 [![CircleCI](https://img.shields.io/circleci/project/github/adobe/aepsdk-messaging-ios/main.svg?logo=circleci&label=Build)](https://circleci.com/gh/adobe/workflows/aepsdk-messaging-ios)
 <!-- [![Code Coverage](https://img.shields.io/codecov/c/github/adobe/aepsdk-messaging-ios/main.svg?logo=codecov&label=Coverage)](https://codecov.io/gh/adobe/aepsdk-messaging-ios/branch/main) -->
@@ -48,32 +47,44 @@ We look forward to working with you!
 
 #### Development
 
-The first time you clone or download the project, you should run the following from the root directory to setup the environment:
+The SDK is distributed with Swift Package Manager only. The repository has three Xcode projects:
+
+| Project | Use |
+| --- | --- |
+| `AEPMessaging.xcodeproj` | Builds the release XCFrameworks only. It links the released Core XCFrameworks that `make setup-deps` downloads into `.deps/`. |
+| `TestApps/AEPMessagingSPMTests/AEPMessagingSPMTests.xcodeproj` | Unit, functional, integration and end-to-end tests. Dependencies, including [AEPTestUtils](https://github.com/adobe/aepsdk-testutils-ios), come from Swift Package Manager. |
+| `TestApps/AEPMessagingTestApps.xcodeproj` | Sample apps (UIKit, Objective-C and SwiftUI with Live Activities). |
+
+Before opening `AEPMessaging.xcodeproj` in Xcode, download the Core XCFrameworks it links:
 
 ~~~
-make pod-install
+make setup-deps
 ~~~
 
-Subsequently, you can make sure your environment is updated by running the following:
+The test and sample app projects resolve their packages when Xcode opens them and need no setup.
+
+##### Open the projects
 
 ~~~
-make pod-update
-~~~
-
-##### Open the Xcode workspace
-Open the workspace in Xcode by running the following command from the root directory of the repository:
-
-~~~
-make open
+make open        # framework project (runs setup-deps first)
+make open-tests  # test project
+make open-app    # sample apps
 ~~~
 
 ##### Command line integration
 
-You can run all the test suites from command line:
+~~~
+make unit-test-ios
+make functional-test-ios
+make integration-test-ios
+make build-sample-apps
+make archive              # release XCFrameworks in ./build
+make check-test-setup     # Package.swift, test project and framework project consistency
+~~~
 
-~~~
-make test
-~~~
+##### Kept until aepsdk-commons is fixed
+
+The aepsdk-commons shared workflows still run `bundle install` and call CocoaPods targets. Until they move to `gha-ios-5.4.0`, the repository keeps a stub `Gemfile` and the `make ci-pod-install` and `make test-podspec` targets, which do nothing.
 
 ## Licensing
 This project is licensed under the Apache V2 License. See [LICENSE](./LICENSE) for more information.
