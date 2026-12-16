@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1420"
+   LastUpgradeVersion = "2700"
    version = "1.3">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -14,10 +14,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "2414ED7E2899BA080036D505"
-               BuildableName = "MessagingDemoAppObjC.app"
-               BlueprintName = "MessagingDemoAppObjC"
-               ReferencedContainer = "container:AEPMessaging.xcodeproj">
+               BlueprintIdentifier = "E535FC1D5140DD88EF1B81E0"
+               BuildableName = "WidgetMessagingDemoAppSwiftUI.appex"
+               BlueprintName = "WidgetMessagingDemoAppSwiftUI"
+               ReferencedContainer = "container:AEPMessagingTestApps.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -40,16 +40,6 @@
       debugDocumentVersioning = "YES"
       debugServiceExtension = "internal"
       allowLocationSimulation = "YES">
-      <BuildableProductRunnable
-         runnableDebuggingMode = "0">
-         <BuildableReference
-            BuildableIdentifier = "primary"
-            BlueprintIdentifier = "2414ED7E2899BA080036D505"
-            BuildableName = "MessagingDemoAppObjC.app"
-            BlueprintName = "MessagingDemoAppObjC"
-            ReferencedContainer = "container:AEPMessaging.xcodeproj">
-         </BuildableReference>
-      </BuildableProductRunnable>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
@@ -57,16 +47,6 @@
       savedToolIdentifier = ""
       useCustomWorkingDirectory = "NO"
       debugDocumentVersioning = "YES">
-      <BuildableProductRunnable
-         runnableDebuggingMode = "0">
-         <BuildableReference
-            BuildableIdentifier = "primary"
-            BlueprintIdentifier = "2414ED7E2899BA080036D505"
-            BuildableName = "MessagingDemoAppObjC.app"
-            BlueprintName = "MessagingDemoAppObjC"
-            ReferencedContainer = "container:AEPMessaging.xcodeproj">
-         </BuildableReference>
-      </BuildableProductRunnable>
    </ProfileAction>
    <AnalyzeAction
       buildConfiguration = "Debug">

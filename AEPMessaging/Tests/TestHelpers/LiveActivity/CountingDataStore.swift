@@ -10,6 +10,7 @@
  governing permissions and limitations under the License.
  */
 
+import Foundation
 @testable import AEPTestUtils
 
 /// A test helper subclass of `MockDataStore` that counts the number of times

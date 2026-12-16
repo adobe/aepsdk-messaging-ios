@@ -10,6 +10,7 @@
  governing permissions and limitations of this License.
  */
 
+import Foundation
 import Testing
 import SwiftUI
 @testable import AEPMessaging

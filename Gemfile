@@ -1,6 +1,3 @@
-source 'https://rubygems.org'
-
-gem 'cocoapods', '= 1.14.3'
-gem 'addressable', '>= 2.8.0'
-gem 'tzinfo', '>= 1.2.10'
-gem 'cocoapods-downloader', '>= 2.1.0'
+# Only used by the aepsdk-commons shared workflows, which still run `bundle install`.
+# Delete once the SDK moves to aepsdk-commons gha-ios-5.4.0.
+source "https://rubygems.org"

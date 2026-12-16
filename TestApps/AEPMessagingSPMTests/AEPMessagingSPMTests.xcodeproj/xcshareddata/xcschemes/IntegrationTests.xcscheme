@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme
-   LastUpgradeVersion = "1420"
+   LastUpgradeVersion = "2700"
    version = "1.3">
    <BuildAction
       parallelizeBuildables = "YES"
@@ -14,10 +14,10 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "24B071A429072E9800F4B18A"
-               BuildableName = "E2EFunctionalTestApp.app"
-               BlueprintName = "E2EFunctionalTestApp"
-               ReferencedContainer = "container:AEPMessaging.xcodeproj">
+               BlueprintIdentifier = "5D71F79B5C7514D7BFD872A7"
+               BuildableName = "IntegrationTests.xctest"
+               BlueprintName = "IntegrationTests"
+               ReferencedContainer = "container:AEPMessagingSPMTests.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -26,8 +26,25 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
-      shouldUseLaunchSchemeArgsEnv = "YES">
+      shouldUseLaunchSchemeArgsEnv = "YES"
+      codeCoverageEnabled = "YES">
+      <TestPlans>
+         <TestPlanReference
+            reference = "container:../../AEPMessaging/Tests/IntegrationTests/IntegrationTestPlan.xctestplan"
+            default = "YES">
+         </TestPlanReference>
+      </TestPlans>
       <Testables>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "5D71F79B5C7514D7BFD872A7"
+               BuildableName = "IntegrationTests.xctest"
+               BlueprintName = "IntegrationTests"
+               ReferencedContainer = "container:AEPMessagingSPMTests.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
    </TestAction>
    <LaunchAction
@@ -40,16 +57,15 @@
       debugDocumentVersioning = "YES"
       debugServiceExtension = "internal"
       allowLocationSimulation = "YES">
-      <BuildableProductRunnable
-         runnableDebuggingMode = "0">
+      <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "24B071A429072E9800F4B18A"
-            BuildableName = "E2EFunctionalTestApp.app"
-            BlueprintName = "E2EFunctionalTestApp"
-            ReferencedContainer = "container:AEPMessaging.xcodeproj">
+            BlueprintIdentifier = "5D71F79B5C7514D7BFD872A7"
+            BuildableName = "IntegrationTests.xctest"
+            BlueprintName = "IntegrationTests"
+            ReferencedContainer = "container:AEPMessagingSPMTests.xcodeproj">
          </BuildableReference>
-      </BuildableProductRunnable>
+      </MacroExpansion>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
@@ -57,16 +73,9 @@
       savedToolIdentifier = ""
       useCustomWorkingDirectory = "NO"
       debugDocumentVersioning = "YES">
-      <BuildableProductRunnable
-         runnableDebuggingMode = "0">
-         <BuildableReference
-            BuildableIdentifier = "primary"
-            BlueprintIdentifier = "24B071A429072E9800F4B18A"
-            BuildableName = "E2EFunctionalTestApp.app"
-            BlueprintName = "E2EFunctionalTestApp"
-            ReferencedContainer = "container:AEPMessaging.xcodeproj">
-         </BuildableReference>
-      </BuildableProductRunnable>
+      <MacroExpansion>
+<BuildableReference BlueprintIdentifier='5D71F79B5C7514D7BFD872A7' BlueprintName='IntegrationTests' BuildableIdentifier='primary' BuildableName='IntegrationTests.xctest' ReferencedContainer='container:AEPMessagingSPMTests.xcodeproj'/>
+      </MacroExpansion>
    </ProfileAction>
    <AnalyzeAction
       buildConfiguration = "Debug">

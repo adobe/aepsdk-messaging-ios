@@ -11,8 +11,8 @@
  */
 
 import UIKit
-import AEPCore
 
+// Test host only. The storyboard buttons stay connected but do nothing, because the host links no SDK packages.
 class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -20,14 +20,11 @@ class ViewController: UIViewController {
     }
     
     @IBAction func showFullscreen() {
-        MobileCore.track(action: "showUntilClicked", data: nil)
     }
     
     @IBAction func showModal() {
-        MobileCore.track(action: "showModal", data: nil)
     }
     
     @IBAction func showTopBanner() {
-        MobileCore.track(action: "showOnce", data: nil)
     }
 }
