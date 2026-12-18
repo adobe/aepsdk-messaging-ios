@@ -1834,11 +1834,11 @@ class MessagingTests: XCTestCase {
                                     MessagingConstants.Event.Data.Key.SURFACES: [["uri": "mobileapp://test"]]
                                 ])
         
-        let completionHandler = CompletionHandler(originatingEvent: updateEvent) { success in
+        Messaging.removeAllCompletionHandlers()
+        Messaging.addCompletionHandler({ success in
             completionResult = success
             expectation.fulfill()
-        }
-        Messaging.completionHandlers.append(completionHandler)
+        }, for: updateEvent.id)
         
         // Simulate shared states
         mockRuntime.simulateSharedState(for: MessagingConstants.SharedState.Configuration.NAME, 
@@ -1852,9 +1852,10 @@ class MessagingTests: XCTestCase {
         // Wait a bit then simulate timeout by calling the completion handler directly
         // In real scenario, MobileCore.dispatch timeout would trigger this
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-            // Simulate what happens when response is nil - completion should be called with false
-            if let handler = Messaging.completionHandlers.first(where: { $0.originatingEventId == updateEvent.id }) {
-                handler.handle?(false)
+            // Simulate what happens when response is nil - completion should be called with false.
+            // By now the handler has been re-registered under the Edge request event id.
+            for id in Messaging.pendingCompletionHandlerIds() {
+                Messaging.takeCompletionHandler(for: id)?(false)
             }
         }
         
@@ -1863,6 +1864,88 @@ class MessagingTests: XCTestCase {
         // Verify
         XCTAssertNotNil(completionResult, "Completion should have been called")
         XCTAssertEqual(completionResult, false, "Completion should be called with false on failure")
+    }
+
+    // MARK: - Completion handler registry concurrency tests (MOB-26117)
+
+    func testTakeCompletionHandler_returnsNil_forNilOrUnknownId() {
+        XCTAssertNil(Messaging.takeCompletionHandler(for: nil))
+        XCTAssertNil(Messaging.takeCompletionHandler(for: UUID()))
+    }
+
+    func testTakeCompletionHandler_removesHandler_soSecondTakeReturnsNil() {
+        let id = UUID()
+        var result: Bool?
+        Messaging.addCompletionHandler({ result = $0 }, for: id)
+
+        Messaging.takeCompletionHandler(for: id)?(true)
+
+        XCTAssertEqual(true, result)
+        XCTAssertNil(Messaging.takeCompletionHandler(for: id))
+    }
+
+    func testCompletionHandlers_concurrentAddAndTakeOnDistinctIds_eachCallbackCalledExactlyOnce() {
+        let count = 2000
+        let ids = (0..<count).map { _ in UUID() }
+        let lock = NSLock()
+        var callCounts: [UUID: Int] = [:]
+
+        DispatchQueue.concurrentPerform(iterations: count) { index in
+            let id = ids[index]
+            Messaging.addCompletionHandler({ _ in
+                lock.lock()
+                callCounts[id, default: 0] += 1
+                lock.unlock()
+            }, for: id)
+        }
+        // simulates many request timeouts firing together on global queue threads
+        DispatchQueue.concurrentPerform(iterations: count) { index in
+            Messaging.takeCompletionHandler(for: ids[index])?(false)
+        }
+
+        XCTAssertEqual(count, callCounts.count)
+        XCTAssertTrue(callCounts.values.allSatisfy { $0 == 1 })
+        XCTAssertTrue(ids.allSatisfy { Messaging.takeCompletionHandler(for: $0) == nil })
+    }
+
+    func testCompletionHandlers_successRacingTimeoutOnSameId_deliversExactlyOnce() {
+        for _ in 0..<500 {
+            let id = UUID()
+            let lock = NSLock()
+            var deliveries = 0
+            Messaging.addCompletionHandler({ _ in
+                lock.lock()
+                deliveries += 1
+                lock.unlock()
+            }, for: id)
+
+            // one racer simulates the Edge success path, the others simulate the timeout path
+            DispatchQueue.concurrentPerform(iterations: 4) { racer in
+                Messaging.takeCompletionHandler(for: id)?(racer == 0)
+            }
+
+            XCTAssertEqual(1, deliveries)
+        }
+    }
+
+    func testCompletionHandlers_callbackReenteringRegistry_doesNotDeadlock() {
+        let outerId = UUID()
+        let innerId = UUID()
+        let expectation = self.expectation(description: "Inner completion handler called")
+
+        Messaging.addCompletionHandler({ _ in
+            Messaging.addCompletionHandler({ success in
+                XCTAssertTrue(success)
+                expectation.fulfill()
+            }, for: innerId)
+            Messaging.takeCompletionHandler(for: innerId)?(true)
+        }, for: outerId)
+
+        DispatchQueue.global().async {
+            Messaging.takeCompletionHandler(for: outerId)?(false)
+        }
+
+        wait(for: [expectation], timeout: 2.0)
     }
 
     // MARK: - removeOrReplaceContentCards tests (DEBUG: uses callRemoveOrReplaceContentCards)
@@ -2359,11 +2442,10 @@ class MessagingTests: XCTestCase {
                                     MessagingConstants.Event.Data.Key.UPDATE_PROPOSITIONS: true,
                                     MessagingConstants.Event.Data.Key.SURFACES: [["uri": mockSurface.uri]]
                                 ])
-        let handler = CompletionHandler(originatingEvent: updateEvent) { success in
+        Messaging.addCompletionHandler({ success in
             completionResult = success
             expectation.fulfill()
-        }
-        Messaging.completionHandlers.append(handler)
+        }, for: updateEvent.id)
 
         mockRuntime.simulateSharedState(for: MessagingConstants.SharedState.Configuration.NAME,
                                         data: (value: [:], status: SharedStateStatus.set))
