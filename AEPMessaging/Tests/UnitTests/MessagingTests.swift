@@ -31,6 +31,8 @@ class MessagingTests: XCTestCase {
     let mockSurface = Surface(path: "promos/feed1")
     var mockProposition: MockProposition!
     var stateManager: MessagingStateManager!
+    /// Network service replaced by a test, restored in tearDown
+    var previousNetworkService: Networking?
 
     // Mock constants
     let MOCK_ECID = "mock_ecid"
@@ -65,6 +67,10 @@ class MessagingTests: XCTestCase {
     }
     
     override func tearDown() {
+        if let previousNetworkService = previousNetworkService {
+            ServiceProvider.shared.networkService = previousNetworkService
+            self.previousNetworkService = nil
+        }
         MobileCore.messagingDelegate = nil
         stateManager.pushIdentifier = nil
         for id in stateManager.pushToStartTokenStore.all().keys {
@@ -1952,9 +1958,8 @@ class MessagingTests: XCTestCase {
     /// as well as its own request. Returns the Edge request dispatched by `readyForEvent` (initial load)
     /// and the one dispatched when `event` itself is processed.
     private func processAsFirstEvent(_ event: Event) -> (initialLoad: Event, request: Event)? {
-        let previousNetworkService = ServiceProvider.shared.networkService
+        previousNetworkService = ServiceProvider.shared.networkService
         ServiceProvider.shared.networkService = OnlineNetworkService()
-        addTeardownBlock { ServiceProvider.shared.networkService = previousNetworkService }
 
         mockRuntime.simulateSharedState(for: MessagingConstants.SharedState.Configuration.NAME,
                                         data: (value: [:], status: SharedStateStatus.set))
