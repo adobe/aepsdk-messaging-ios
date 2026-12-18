@@ -182,7 +182,7 @@ class MessagingProcessCompletedEventTests: XCTestCase {
 
         // Register a completion handler keyed to this Edge request event id so we can assert the
         // reported result once the request ends.
-        Messaging.completionHandlers.removeAll()
+        Messaging.removeAllCompletionHandlers()
         let originatingEvent = Event(name: MessagingConstants.Event.Name.UPDATE_PROPOSITIONS,
                                      type: EventType.messaging,
                                      source: EventSource.requestContent,
@@ -192,7 +192,7 @@ class MessagingProcessCompletedEventTests: XCTestCase {
             completionResult = success
         }
         handler.edgeRequestEventId = UUID(uuidString: requestId)
-        Messaging.completionHandlers.append(handler)
+        Messaging.appendCompletionHandler(handler)
 
         // 1) A successful personalization:decisions response arrives for the request id.
         let decisionsEvent = Event(name: "decisions",

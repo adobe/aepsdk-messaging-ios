@@ -1838,7 +1838,7 @@ class MessagingTests: XCTestCase {
             completionResult = success
             expectation.fulfill()
         }
-        Messaging.completionHandlers.append(completionHandler)
+        Messaging.appendCompletionHandler(completionHandler)
         
         // Simulate shared states
         mockRuntime.simulateSharedState(for: MessagingConstants.SharedState.Configuration.NAME, 
@@ -1863,6 +1863,53 @@ class MessagingTests: XCTestCase {
         // Verify
         XCTAssertNotNil(completionResult, "Completion should have been called")
         XCTAssertEqual(completionResult, false, "Completion should be called with false on failure")
+    }
+
+    // MARK: - Completion handler atomicity (MOB-26117)
+
+    private func makeCompletionHandler(edgeRequestEventId: UUID) -> CompletionHandler {
+        let event = Event(name: "test", type: EventType.messaging, source: EventSource.requestContent, data: nil)
+        var handler = CompletionHandler(originatingEvent: event, handler: { _ in })
+        handler.edgeRequestEventId = edgeRequestEventId
+        return handler
+    }
+
+    func testCompletionHandlers_concurrentAppendAndRemove_eachHandlerRemovedExactlyOnce() {
+        let ids = (0..<1000).map { _ in UUID() }
+        let lock = NSLock()
+        var removedIds: [UUID] = []
+
+        DispatchQueue.concurrentPerform(iterations: ids.count) { i in
+            Messaging.appendCompletionHandler(makeCompletionHandler(edgeRequestEventId: ids[i]))
+            let removed = Messaging.removeFirstCompletionHandler { $0.edgeRequestEventId == ids[i] }
+            if let id = removed?.edgeRequestEventId {
+                lock.lock()
+                removedIds.append(id)
+                lock.unlock()
+            }
+        }
+
+        XCTAssertEqual(Set(removedIds), Set(ids))
+        XCTAssertEqual(removedIds.count, ids.count)
+        let idSet = Set(ids)
+        XCTAssertFalse(Messaging.completionHandlers.contains { $0.edgeRequestEventId.map(idSet.contains) ?? false })
+    }
+
+    func testCompletionHandlers_concurrentRemoveOfSameId_exactlyOneSucceeds() {
+        let id = UUID()
+        Messaging.appendCompletionHandler(makeCompletionHandler(edgeRequestEventId: id))
+        let lock = NSLock()
+        var successCount = 0
+
+        DispatchQueue.concurrentPerform(iterations: 64) { _ in
+            if Messaging.removeFirstCompletionHandler(where: { $0.edgeRequestEventId == id }) != nil {
+                lock.lock()
+                successCount += 1
+                lock.unlock()
+            }
+        }
+
+        XCTAssertEqual(successCount, 1)
     }
 
     // MARK: - removeOrReplaceContentCards tests (DEBUG: uses callRemoveOrReplaceContentCards)
@@ -2363,7 +2410,7 @@ class MessagingTests: XCTestCase {
             completionResult = success
             expectation.fulfill()
         }
-        Messaging.completionHandlers.append(handler)
+        Messaging.appendCompletionHandler(handler)
 
         mockRuntime.simulateSharedState(for: MessagingConstants.SharedState.Configuration.NAME,
                                         data: (value: [:], status: SharedStateStatus.set))

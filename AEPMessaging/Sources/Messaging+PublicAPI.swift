@@ -154,7 +154,7 @@ import UserNotifications
 
         // create a CompletionHandler if a callback was provided
         if let completion = completion {
-            completionHandlers.append(CompletionHandler(originatingEvent: event, handler: completion))
+            appendCompletionHandler(CompletionHandler(originatingEvent: event, handler: completion))
         }
 
         MobileCore.dispatch(event: event)

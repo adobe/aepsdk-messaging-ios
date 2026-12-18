@@ -33,8 +33,20 @@ public class Messaging: NSObject, Extension {
     private static let handlersQueue: DispatchQueue = .init(label: "com.adobe.messaging.completionHandlers.queue")
     private static var _completionHandlers: [CompletionHandler] = []
     static var completionHandlers: [CompletionHandler] {
-        get { handlersQueue.sync { self._completionHandlers } }
-        set { handlersQueue.async { self._completionHandlers = newValue } }
+        handlersQueue.sync { self._completionHandlers }
+    }
+
+    static func appendCompletionHandler(_ handler: CompletionHandler) {
+        handlersQueue.sync { _completionHandlers.append(handler) }
+    }
+
+    /// Atomically finds and removes the first `CompletionHandler` matching `predicate`.
+    /// The returned handler must be invoked by the caller, outside of `handlersQueue`.
+    static func removeFirstCompletionHandler(where predicate: (CompletionHandler) -> Bool) -> CompletionHandler? {
+        handlersQueue.sync {
+            guard let index = _completionHandlers.firstIndex(where: predicate) else { return nil }
+            return _completionHandlers.remove(at: index)
+        }
     }
 
     // MARK: - Messaging State
@@ -526,7 +538,7 @@ public class Messaging: NSObject, Extension {
         if event.isRefreshMessageEvent {
             Log.debug(label: MessagingConstants.LOG_TAG, "Processing manual request to refresh In-App Message definitions from the remote.")
             // Register completion handler that notifies RefreshInAppHandler when done
-            Messaging.completionHandlers.append(CompletionHandler(originatingEvent: event) { success in
+            Messaging.appendCompletionHandler(CompletionHandler(originatingEvent: event) { success in
                 RefreshInAppHandler.shared.handleRefreshComplete(success: success)
             })
             fetchPropositions(event)
@@ -1334,7 +1346,7 @@ public class Messaging: NSObject, Extension {
 
         if var handler = handler {
             handler.edgeRequestEventId = newEvent.id
-            Messaging.completionHandlers.append(handler)
+            Messaging.appendCompletionHandler(handler)
         }
 
         // dispatch the event and implement handler for the completion event
@@ -1876,27 +1888,21 @@ public class Messaging: NSObject, Extension {
 
     /// Removes and returns a `CompletionHandler` for the provided originatingEventId
     private func completionHandlerFor(originatingEventId: UUID?) -> CompletionHandler? {
-        let handlerIndex = Messaging.completionHandlers.firstIndex { $0.originatingEventId == originatingEventId }
-        if let index = handlerIndex {
-            return Messaging.completionHandlers.remove(at: index)
-        }
-
-        return nil
+        Messaging.removeFirstCompletionHandler { $0.originatingEventId == originatingEventId }
     }
 
     /// Removes and returns a `CompletionHandler` for the provided edgeRequestEventId
     private func completionHandlerFor(edgeRequestEventId: UUID?) -> CompletionHandler? {
-        let handlerIndex = Messaging.completionHandlers.firstIndex { $0.edgeRequestEventId == edgeRequestEventId }
-        if let index = handlerIndex {
-            return Messaging.completionHandlers.remove(at: index)
-        }
-
-        return nil
+        Messaging.removeFirstCompletionHandler { $0.edgeRequestEventId == edgeRequestEventId }
     }
 
     // MARK: - debug methods below are used for testing purposes only
 
     #if DEBUG
+        static func removeAllCompletionHandlers() {
+            handlersQueue.sync { _completionHandlers.removeAll() }
+        }
+
         func propositionInfoCount() -> Int {
             propositionInfo.count
         }

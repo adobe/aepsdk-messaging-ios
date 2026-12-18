@@ -314,7 +314,7 @@ class MessagingFunctionalTests: XCTestCase, AnyCodableAsserts {
         messaging.setRequestedSurfacesforEventId(requestId, expectedSurfaces: [iamSurface])
 
         // Register a completion handler keyed to this Edge request event id.
-        Messaging.completionHandlers.removeAll()
+        Messaging.removeAllCompletionHandlers()
         let originatingEvent = Event(name: MessagingConstants.Event.Name.UPDATE_PROPOSITIONS,
                                      type: EventType.messaging,
                                      source: EventSource.requestContent,
@@ -324,7 +324,7 @@ class MessagingFunctionalTests: XCTestCase, AnyCodableAsserts {
             completionResult = success
         }
         handler.edgeRequestEventId = UUID(uuidString: requestId)
-        Messaging.completionHandlers.append(handler)
+        Messaging.appendCompletionHandler(handler)
 
         // 1) Successful personalization:decisions response for the request id.
         let decisionsEvent = makeDecisionsEvent(payload: [iamProposition].compactMap { $0.asDictionary() },
