@@ -29,13 +29,10 @@ public class Messaging: NSObject, Extension {
     // and the get propositions request is fulfilled from the latest cached content.
     private let eventsQueue = OperationOrderer<Event>("MessagingEvents")
 
-    // Queue for completion handlers providing thread-safe read/writing of the `completionHandlers` array
+    // Completion handlers keyed by the id of the event they are waiting on.
+    // All access goes through `handlersQueue.sync` so that lookup and removal happen as a single atomic operation.
     private static let handlersQueue: DispatchQueue = .init(label: "com.adobe.messaging.completionHandlers.queue")
-    private static var _completionHandlers: [CompletionHandler] = []
-    static var completionHandlers: [CompletionHandler] {
-        get { handlersQueue.sync { self._completionHandlers } }
-        set { handlersQueue.async { self._completionHandlers = newValue } }
-    }
+    private static var completionHandlers: [UUID: (Bool) -> Void] = [:]
 
     // MARK: - Messaging State
 
@@ -387,7 +384,9 @@ public class Messaging: NSObject, Extension {
             // the disk is empty, so this is always safe.
             Log.debug(label: MessagingConstants.LOG_TAG, "Boot — unconditionally hydrating content cards from disk.")
             hydrateAllPersistedContentCards()
-            fetchPropositions(event)
+            // the initial load must not consume the completion handler of the event that triggered it,
+            // that handler belongs to the request made when this same event is processed
+            fetchPropositions(event, resolvesCompletion: false)
         }
 
         return true
@@ -526,9 +525,9 @@ public class Messaging: NSObject, Extension {
         if event.isRefreshMessageEvent {
             Log.debug(label: MessagingConstants.LOG_TAG, "Processing manual request to refresh In-App Message definitions from the remote.")
             // Register completion handler that notifies RefreshInAppHandler when done
-            Messaging.completionHandlers.append(CompletionHandler(originatingEvent: event) { success in
+            Messaging.addCompletionHandler({ success in
                 RefreshInAppHandler.shared.handleRefreshComplete(success: success)
-            })
+            }, for: event.id)
             fetchPropositions(event)
             return
         }
@@ -1287,16 +1286,18 @@ public class Messaging: NSObject, Extension {
     /// - Parameters:
     ///   - event - parent event requesting that the messages be fetched. Used for event chaining to help with debugging.
     ///   - surfaces: an array of surface path strings for fetching propositions, if available.
-    private func fetchPropositions(_ event: Event, for surfaces: [Surface]? = nil, xdm customXdm: [String: Any]? = nil, data customData: [String: Any]? = nil) {
+    ///   - resolvesCompletion: whether this request should resolve the completion handler registered for `event`.
+    private func fetchPropositions(_ event: Event, for surfaces: [Surface]? = nil, xdm customXdm: [String: Any]? = nil, data customData: [String: Any]? = nil,
+                                   resolvesCompletion: Bool = true) {
         // check for completion handler for requesting event
-        let handler = completionHandlerFor(originatingEventId: event.id)
+        let handler = resolvesCompletion ? Messaging.takeCompletionHandler(for: event.id) : nil
 
         // Only gate explicit user-triggered update requests on network availability.
         // Boot-time fetches are intentionally allowed through — Edge handles offline gracefully on its own.
         if event.isUpdatePropositionsEvent {
             guard isInternetAvailable() else {
                 Log.debug(label: MessagingConstants.LOG_TAG, "Network is unavailable.")
-                handler?.handle?(false)
+                handler?(false)
                 return
             }
         }
@@ -1309,13 +1310,13 @@ public class Messaging: NSObject, Extension {
 
             guard !requestedSurfaces.isEmpty else {
                 Log.debug(label: MessagingConstants.LOG_TAG, "Unable to update messages, no valid surfaces found.")
-                handler?.handle?(false)
+                handler?(false)
                 return
             }
         } else {
             guard appSurface != "unknown" else {
                 Log.warning(label: MessagingConstants.LOG_TAG, "Unable to update messages, cannot read the bundle identifier.")
-                handler?.handle?(false)
+                handler?(false)
                 return
             }
             requestedSurfaces = [Surface(uri: appSurface)]
@@ -1332,9 +1333,9 @@ public class Messaging: NSObject, Extension {
         // create entries in our local containers for managing streamed responses from edge
         beginRequestFor(newEvent, with: requestedSurfaces)
 
-        if var handler = handler {
-            handler.edgeRequestEventId = newEvent.id
-            Messaging.completionHandlers.append(handler)
+        // re-register the handler under the Edge request event id so it can be resolved by the response or the timeout
+        if let handler = handler {
+            Messaging.addCompletionHandler(handler, for: newEvent.id)
         }
 
         // dispatch the event and implement handler for the completion event
@@ -1349,9 +1350,7 @@ public class Messaging: NSObject, Extension {
                 self.eventsQueue.start()
 
                 // Call completion handler with failure so callers know the request failed
-                if let handler = self.completionHandlerFor(edgeRequestEventId: newEvent.id) {
-                    handler.handle?(false)
-                }
+                Messaging.takeCompletionHandler(for: newEvent.id)?(false)
 
                 Log.warning(label: MessagingConstants.LOG_TAG, "Unable to run completion logic for a personalization request event - unable to obtain parent event ID")
                 return
@@ -1430,6 +1429,9 @@ public class Messaging: NSObject, Extension {
               let requestedSurfaces = requestedSurfacesForEventId[endingEventId]
         else {
             // shouldn't ever get here, but if we do, we don't have anything to process so we should bail
+            let endingEventId = event.data?[MessagingConstants.Event.Data.Key.ENDING_EVENT_ID] as? String ?? "nil"
+            Log.warning(label: MessagingConstants.LOG_TAG,
+                        "Unable to finalize propositions response - no in-flight request found for ending event id '\(endingEventId)'.")
             return
         }
 
@@ -1509,14 +1511,13 @@ public class Messaging: NSObject, Extension {
         requestedSurfacesForEventId.removeValue(forKey: eventId)
         nonRecoverableErrorEventIds.remove(eventId)
         inProgressPropositions.removeAll()
-        if let handler = completionHandlerFor(edgeRequestEventId: UUID(uuidString: eventId)) {
-            handler.handle?(true)
-        }
+        Messaging.takeCompletionHandler(for: UUID(uuidString: eventId))?(true)
     }
 
     private func applyPropositionChangeFor(eventId: String) {
         // get the list of requested surfaces for this event
         guard let requestedSurfaces = requestedSurfacesForEventId[eventId] else {
+            Log.debug(label: MessagingConstants.LOG_TAG, "Unable to apply proposition changes - no requested surfaces found for event id '\(eventId)'.")
             return
         }
 
@@ -1767,6 +1768,8 @@ public class Messaging: NSObject, Extension {
               requestedSurfacesForEventId.contains(where: { $0.key == requestEventId })
         else {
             // either this isn't the type of response we are waiting for, or it's not a response to one of our requests
+            Log.trace(label: MessagingConstants.LOG_TAG,
+                      "Ignoring Edge response - not a personalization decisions response for an in-flight request (request event id '\(event.requestEventId ?? "nil")').")
             return
         }
 
@@ -1787,6 +1790,8 @@ public class Messaging: NSObject, Extension {
               let requestEventId = event.requestEventId,
               requestedSurfacesForEventId.contains(where: { $0.key == requestEventId })
         else {
+            Log.trace(label: MessagingConstants.LOG_TAG,
+                      "Ignoring Edge error response - not an error response for an in-flight request (request event id '\(event.requestEventId ?? "nil")').")
             return
         }
 
@@ -1874,29 +1879,32 @@ public class Messaging: NSObject, Extension {
         propositionInfo[messageId]
     }
 
-    /// Removes and returns a `CompletionHandler` for the provided originatingEventId
-    private func completionHandlerFor(originatingEventId: UUID?) -> CompletionHandler? {
-        let handlerIndex = Messaging.completionHandlers.firstIndex { $0.originatingEventId == originatingEventId }
-        if let index = handlerIndex {
-            return Messaging.completionHandlers.remove(at: index)
-        }
-
-        return nil
+    /// Registers a completion handler to be invoked once the event with the provided id has been processed.
+    static func addCompletionHandler(_ handler: @escaping (Bool) -> Void, for eventId: UUID) {
+        handlersQueue.sync { completionHandlers[eventId] = handler }
     }
 
-    /// Removes and returns a `CompletionHandler` for the provided edgeRequestEventId
-    private func completionHandlerFor(edgeRequestEventId: UUID?) -> CompletionHandler? {
-        let handlerIndex = Messaging.completionHandlers.firstIndex { $0.edgeRequestEventId == edgeRequestEventId }
-        if let index = handlerIndex {
-            return Messaging.completionHandlers.remove(at: index)
+    /// Atomically removes and returns the completion handler registered for the provided event id, if any.
+    /// The caller is responsible for invoking the returned handler outside of `handlersQueue`.
+    static func takeCompletionHandler(for eventId: UUID?) -> ((Bool) -> Void)? {
+        guard let eventId = eventId else {
+            Log.debug(label: MessagingConstants.LOG_TAG, "Unable to look up completion handler - event id is nil.")
+            return nil
         }
-
-        return nil
+        return handlersQueue.sync { completionHandlers.removeValue(forKey: eventId) }
     }
 
     // MARK: - debug methods below are used for testing purposes only
 
     #if DEBUG
+        static func pendingCompletionHandlerIds() -> [UUID] {
+            handlersQueue.sync { Array(completionHandlers.keys) }
+        }
+
+        static func removeAllCompletionHandlers() {
+            handlersQueue.sync { completionHandlers.removeAll() }
+        }
+
         func propositionInfoCount() -> Int {
             propositionInfo.count
         }
