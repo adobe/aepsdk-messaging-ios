@@ -1429,6 +1429,9 @@ public class Messaging: NSObject, Extension {
               let requestedSurfaces = requestedSurfacesForEventId[endingEventId]
         else {
             // shouldn't ever get here, but if we do, we don't have anything to process so we should bail
+            let endingEventId = event.data?[MessagingConstants.Event.Data.Key.ENDING_EVENT_ID] as? String ?? "nil"
+            Log.warning(label: MessagingConstants.LOG_TAG,
+                        "Unable to finalize propositions response - no in-flight request found for ending event id '\(endingEventId)'.")
             return
         }
 
@@ -1514,6 +1517,7 @@ public class Messaging: NSObject, Extension {
     private func applyPropositionChangeFor(eventId: String) {
         // get the list of requested surfaces for this event
         guard let requestedSurfaces = requestedSurfacesForEventId[eventId] else {
+            Log.debug(label: MessagingConstants.LOG_TAG, "Unable to apply proposition changes - no requested surfaces found for event id '\(eventId)'.")
             return
         }
 
@@ -1764,6 +1768,8 @@ public class Messaging: NSObject, Extension {
               requestedSurfacesForEventId.contains(where: { $0.key == requestEventId })
         else {
             // either this isn't the type of response we are waiting for, or it's not a response to one of our requests
+            Log.trace(label: MessagingConstants.LOG_TAG,
+                      "Ignoring Edge response - not a personalization decisions response for an in-flight request (request event id '\(event.requestEventId ?? "nil")').")
             return
         }
 
@@ -1784,6 +1790,8 @@ public class Messaging: NSObject, Extension {
               let requestEventId = event.requestEventId,
               requestedSurfacesForEventId.contains(where: { $0.key == requestEventId })
         else {
+            Log.trace(label: MessagingConstants.LOG_TAG,
+                      "Ignoring Edge error response - not an error response for an in-flight request (request event id '\(event.requestEventId ?? "nil")').")
             return
         }
 
