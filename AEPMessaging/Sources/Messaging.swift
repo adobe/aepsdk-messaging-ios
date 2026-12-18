@@ -384,7 +384,9 @@ public class Messaging: NSObject, Extension {
             // the disk is empty, so this is always safe.
             Log.debug(label: MessagingConstants.LOG_TAG, "Boot — unconditionally hydrating content cards from disk.")
             hydrateAllPersistedContentCards()
-            fetchPropositions(event)
+            // the initial load must not consume the completion handler of the event that triggered it,
+            // that handler belongs to the request made when this same event is processed
+            fetchPropositions(event, resolvesCompletion: false)
         }
 
         return true
@@ -1284,9 +1286,11 @@ public class Messaging: NSObject, Extension {
     /// - Parameters:
     ///   - event - parent event requesting that the messages be fetched. Used for event chaining to help with debugging.
     ///   - surfaces: an array of surface path strings for fetching propositions, if available.
-    private func fetchPropositions(_ event: Event, for surfaces: [Surface]? = nil, xdm customXdm: [String: Any]? = nil, data customData: [String: Any]? = nil) {
+    ///   - resolvesCompletion: whether this request should resolve the completion handler registered for `event`.
+    private func fetchPropositions(_ event: Event, for surfaces: [Surface]? = nil, xdm customXdm: [String: Any]? = nil, data customData: [String: Any]? = nil,
+                                   resolvesCompletion: Bool = true) {
         // check for completion handler for requesting event
-        let handler = Messaging.takeCompletionHandler(for: event.id)
+        let handler = resolvesCompletion ? Messaging.takeCompletionHandler(for: event.id) : nil
 
         // Only gate explicit user-triggered update requests on network availability.
         // Boot-time fetches are intentionally allowed through — Edge handles offline gracefully on its own.
@@ -1876,6 +1880,7 @@ public class Messaging: NSObject, Extension {
     /// The caller is responsible for invoking the returned handler outside of `handlersQueue`.
     static func takeCompletionHandler(for eventId: UUID?) -> ((Bool) -> Void)? {
         guard let eventId = eventId else {
+            Log.debug(label: MessagingConstants.LOG_TAG, "Unable to look up completion handler - event id is nil.")
             return nil
         }
         return handlersQueue.sync { completionHandlers.removeValue(forKey: eventId) }
